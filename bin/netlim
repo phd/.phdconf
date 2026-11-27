@@ -95,12 +95,14 @@ tc filter add dev "${VETH_HOST}" parent ffff: protocol ip u32 match u32 0 0 acti
 tc qdisc add dev "${VETH_HOST}" root handle 1: htb default 10
 if [ "${INGRESS_KBPS}" -gt 0 ]; then
     tc class add dev "${VETH_HOST}" parent 1: classid 1:10 htb rate "${INGRESS_KBPS}kbit" ceil "${INGRESS_KBPS}kbit"
+    tc qdisc add dev "${VETH_HOST}" parent 1:10 fq
 fi
 
 # Egress shaping (upload from namespace)
 tc qdisc add dev "${IFB_NAME}" root handle 1: htb default 10
 if [ "${EGRESS_KBPS}" -gt 0 ]; then
     tc class add dev "${IFB_NAME}" parent 1: classid 1:10 htb rate "${EGRESS_KBPS}kbit" ceil "${EGRESS_KBPS}kbit"
+    tc qdisc add dev "${IFB_NAME}" parent 1:10 fq
 fi
 
 # Forward DNS requests from inside the namespace (systemd-resolved or /etc/resolv.conf)
