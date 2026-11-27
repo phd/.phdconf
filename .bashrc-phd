@@ -1104,6 +1104,7 @@ function whatismyip {
         sleep 1
     done
 }
+alias IP='whatismyip'
 
 function ovh-dyndns {
     local HOST="${1:-${HOSTNAME}}"
