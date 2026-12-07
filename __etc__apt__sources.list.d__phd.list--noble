@@ -113,8 +113,8 @@
     deb-src https://repo.steampowered.com/steam/ stable steam
 
 ### TeXmacs
- #  deb     https://ftp.texmacs.org/TeXmacs/tmftp/repos/apt/ noble universe
-    deb     https://download.opensuse.org/repositories/home:/slowphil:/texmacs-devel/xUbuntu_24.04/ /
+    deb     https://ftp.texmacs.org/TeXmacs/tmftp/repos/apt/ noble universe
+ #X deb     https://download.opensuse.org/repositories/home:/slowphil:/texmacs-devel/xUbuntu_24.04/ /
 
 ### IntelliJ IDEA
     deb     https://ppa.launchpadcontent.net/mmk2410/intellij-idea/ubuntu noble main
